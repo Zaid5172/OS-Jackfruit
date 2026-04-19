@@ -4,18 +4,18 @@ This project implements a lightweight container runtime similar to Docker using 
 
 ---
 
-## 👨‍💻 1. Team Information
+##  1. Team Information
 
 | Name                     | SRN           |
 | ------------------------ | ------------- |
-| shantinath baligar | PES1UG25CS691 |
-| vineeth p      | PES1UG24CS698 |
+| Mohammad Zaid | PES1UG25CS577 |
+| Chiranthan H G      | PES1UG24CS564 |
 
 ---
 
-## ⚙️ 2. Build, Load, and Run Instructions
+## ⚙️2. Build, Load, and Run Instructions
 
-### 📌 Prerequisites
+###  Prerequisites
 
 Ubuntu 22.04 or 24.04 VM with Secure Boot OFF
 
@@ -26,7 +26,7 @@ sudo apt install -y build-essential linux-headers-$(uname -r)
 
 ---
 
-### 🔨 Build
+###  Build
 
 ```bash
 cd boilerplate
@@ -35,7 +35,7 @@ make
 
 ---
 
-### 📦 Prepare Root Filesystem
+###  Prepare Root Filesystem
 
 ```bash
 mkdir rootfs-base
@@ -45,7 +45,7 @@ tar -xzf alpine-minirootfs-3.20.3-x86_64.tar.gz -C rootfs-base
 
 ---
 
-### 🧩 Load Kernel Module
+###  Load Kernel Module
 
 ```bash
 sudo insmod monitor.ko
@@ -54,7 +54,7 @@ ls /dev/container_monitor
 
 ---
 
-### 🚀 Start Supervisor
+###  Start Supervisor
 
 ```bash
 sudo ./engine supervisor ./rootfs-base
@@ -62,7 +62,7 @@ sudo ./engine supervisor ./rootfs-base
 
 ---
 
-### 🐳 Launch Containers
+###  Launch Containers
 
 ```bash
 cp -a ./rootfs-base ./rootfs-alpha
@@ -74,7 +74,7 @@ sudo ./engine start beta  ./rootfs-beta  /bin/sh --soft-mib 64 --hard-mib 96
 
 ---
 
-### 🖥️ CLI Commands
+###  CLI Commands
 
 ```bash
 sudo ./engine ps
@@ -95,7 +95,7 @@ sudo ./engine logs test
 
 ---
 
-### 🧠 Memory Limit Test
+###  Memory Limit Test
 
 ```bash
 cp -a ./rootfs-base ./rootfs-mem
@@ -107,7 +107,7 @@ sudo dmesg | tail -10
 
 ---
 
-### ⚡ Scheduler Experiment
+###  Scheduler Experiment
 
 ```bash
 cp -a ./rootfs-base ./rootfs-c1
@@ -127,7 +127,7 @@ sudo ./engine logs c2
 
 ---
 
-### 🧹 Cleanup
+###  Cleanup
 
 ```bash
 sudo rmmod monitor
@@ -201,7 +201,7 @@ Caption: Supervisor stops all containers, joins logging thread, and frees resour
 
 
 
-## 🧠 4. Engineering Analysis
+##  4. Engineering Analysis
 
 ### 1. Isolation Mechanisms
 
@@ -287,7 +287,7 @@ Higher priority containers get more CPU time.
 
 ---
 
-## 📊 6. Scheduler Experiment Results
+##  6. Scheduler Experiment Results
 
 | Container | Nice | Behavior |
 | --------- | ---- | -------- |
@@ -301,7 +301,7 @@ c1 was preempted frequently.
 
 ---
 
-## 🚀 Conclusion
+##  Conclusion
 
 This project demonstrates:
 
